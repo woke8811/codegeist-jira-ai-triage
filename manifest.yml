@@ -1,0 +1,36 @@
+modules:
+  jira:issuePanel:
+    - key: jira-ai-triage-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: AI Triage
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: jira-ai-triage-queue
+      resource: queue
+      resolver:
+        function: resolver
+      render: native
+      title: Triage Queue
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: queue
+    path: src/frontend/project-page.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # TODO (user step): run `forge register` after `forge login` to replace this
+  # placeholder with the real app id, or run `forge create` and copy the id here.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
